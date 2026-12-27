@@ -11,6 +11,7 @@ import { collection, getDocs, query } from 'firebase/firestore';
 const
     COLUMN_SIZE = 3,
     SCROLL_HOME_DELAY = 15000,
+    MAX_RETRY_DELAY = 60000,
     GAME_PAD_KEYBINDS = {
         // Arrow Keys (up and down end up scrolling the page as well)
         "left": { keyCode: "ArrowLeft" },
@@ -209,7 +210,7 @@ function Home() {
             console.warn(e);
 
             await new Promise(res => setTimeout(res, waitTime));
-            waitTime *= 1.1; // Increase the wait time
+            waitTime = Math.min(waitTime * 1.1, MAX_RETRY_DELAY);
 
             fetchGamesUntilSuccess();
         });
