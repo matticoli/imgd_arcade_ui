@@ -329,8 +329,8 @@ function Home() {
                                 color={g.gameId === selectedGame?.gameId ? "secondary" : "primary"}
                                 id={`game-${g.embed}`}
 
-                                // NOTE: hovering the causes the selected-color to be darker.
-                                onMouseMove={() => selectGame(g)}
+                                // Only keyboard and gamepad navigation should move focus.
+                                onMouseEnter={() => setSelectedGame(g)}
 
                                 // overflow hidden clips the TEST sash to the tile's corner
                                 style={{ display: "flex", flexDirection: "column", gap: 15, padding: 15, paddingTop: 15, paddingBottom: 15, overflow: "hidden" }}
